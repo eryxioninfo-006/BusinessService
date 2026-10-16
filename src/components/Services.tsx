@@ -1,4 +1,4 @@
-import { motion, useInView } from "framer-motion";
+import { m, useInView } from "framer-motion";
 import { useRef } from "react";
 import webImage from '../assets/codetags.png';
 import automation from '../assets/automation.png';
@@ -9,7 +9,7 @@ import creativeDesign from '../assets/design-thinking.png';
 
 export const Services = () => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { margin: "-100px" });
+  const isInView = useInView(ref, { once: true, margin: "0px" });
 
   const services = [
     {
@@ -51,7 +51,7 @@ export const Services = () => {
   ];
 
   return (
-    <motion.section
+    <m.section
       ref={ref}
       id="services"
       initial={{ opacity: 0, y: 50 }}
@@ -74,7 +74,7 @@ export const Services = () => {
           </span>
         </h2>
 
-        <p className="mt-6 max-w-2xl text-sm leading-8 text-white/60">
+        <p className="mt-6 max-w-2xl text-sm leading-8 text-white/75">
           We partner with ambitious brands to create digital ecosystems that
           combine strategy, technology, design, and automation for sustainable
           growth.
@@ -93,7 +93,7 @@ export const Services = () => {
 
             {/* Icon */}
             <div className="flex h-14 w-14 items-center justify-center">
-              <img src={service.image} />
+              <img loading="lazy" decoding="async" width={48} height={48} src={service.image} alt={service.title} />
             </div>
 
             {/* Title */}
@@ -102,7 +102,7 @@ export const Services = () => {
             </h3>
 
             {/* Description */}
-            <p className="mt-4 text-sm leading-7 text-white/60">
+            <p className="mt-4 text-sm leading-7 text-white/75">
               {service.description}
             </p>
 
@@ -111,6 +111,6 @@ export const Services = () => {
           </div>
         ))}
       </div>
-    </motion.section>
+    </m.section>
   );
 };

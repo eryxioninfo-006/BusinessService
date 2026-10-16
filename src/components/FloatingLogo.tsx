@@ -14,7 +14,7 @@ const FloatingLogo = () => {
       {/* Constant Glow */}
       <div className="absolute inset-0 rounded-full bg-green-500/20 blur-xl" />
 
-      <button
+      <button onClick={openWhatsapp} aria-label="Chat with Eryxion on WhatsApp"
         className="
           relative
           flex
@@ -34,11 +34,9 @@ const FloatingLogo = () => {
           cursor-pointer
         "
       >
-        <img
-          src={whatsapp}
+        <img loading="lazy" decoding="async" width={48} height={48}           src={whatsapp}
           alt="WhatsApp"
           className="h-10 w-10 object-contain"
-          onClick={openWhatsapp}
         />
       </button>
     </div>

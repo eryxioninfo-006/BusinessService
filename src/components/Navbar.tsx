@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { scheduleConsultation } from "./utils";
-import logo from "../assets/EryxionLogo.jpeg";
-import { motion } from "framer-motion";
+const logo = `${import.meta.env.BASE_URL}logo.jpg`;
+
 
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -27,15 +27,14 @@ export const Navbar = () => {
         {/* Logo */}
         <div className="flex items-center gap-3">
           {/* <div className="h-2.5 w-2.5 rounded-full bg-[#D4AF37] shadow-[0_0_25px_rgba(212,175,55,0.8)]" /> */}
-          <motion.img
-            layoutId="eryxion-logo"
+          <img width={48} height={48} fetchPriority="high" decoding="async"
             src={logo}
             className="h-12 w-12"
             alt="Eryxion"
           />
-          <h1 className="text-sm font-semibold uppercase tracking-[0.35em] text-[#D4AF37]">
+          <p className="text-sm font-semibold uppercase tracking-[0.35em] text-[#D4AF37]">
             Eryxion
-          </h1>
+          </p>
         </div>
 
         <nav className="hidden items-center gap-8 text-[13px] lg:flex">
@@ -45,7 +44,7 @@ export const Navbar = () => {
               href={`#${item.toLowerCase()}`}
               className="group relative"
             >
-              <span className="text-white/60 transition-colors duration-300 group-hover:text-[#D4AF37]">
+              <span className="text-white/75 transition-colors duration-300 group-hover:text-[#D4AF37]">
                 {item}
               </span>
 
@@ -78,6 +77,9 @@ export const Navbar = () => {
         {/* Mobile Hamburger */}
         <button
           className="text-[#D4AF37] lg:hidden"
+          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={isOpen}
+          aria-controls="mobile-navigation"
           onClick={() => setIsOpen(!isOpen)}
         >
           {isOpen ? <X size={24} /> : <Menu size={24} />}
@@ -87,11 +89,11 @@ export const Navbar = () => {
       {/* Mobile Menu */}
       {isOpen && (
         <div className="border-t border-[#D4AF37]/10 bg-[#0d0d0d] lg:hidden">
-          <nav className="flex flex-col px-6 py-4">
+          <nav id="mobile-navigation" aria-label="Mobile navigation" className="flex flex-col px-6 py-4">
             {navbarOptions.map((options) => {
               return (
                 <a
-                  href={`#${options.toLowerCase()}`}
+                  key={options} href={`#${options.toLowerCase()}`}
                   className="py-3 text-white/70 hover:text-[#D4AF37]"
                   onClick={() => setIsOpen(false)}
                 >

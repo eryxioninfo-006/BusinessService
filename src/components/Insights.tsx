@@ -1,9 +1,9 @@
-import { motion, useInView } from "framer-motion";
+import { m, useInView } from "framer-motion";
 import { useRef } from "react";
 
 export const Insights = () => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { margin: "-100px" });
+  const isInView = useInView(ref, { once: true, margin: "0px" });
 
   const insights = [
     {
@@ -21,7 +21,7 @@ export const Insights = () => {
   ];
 
   return (
-    <motion.section
+    <m.section
       ref={ref}
       id="insights"
       initial={{ opacity: 0, y: 40 }}
@@ -45,7 +45,7 @@ export const Insights = () => {
             Perspectives.
           </h2>
 
-          <p className="mt-6 max-w-2xl text-sm leading-8 text-white/60">
+          <p className="mt-6 max-w-2xl text-sm leading-8 text-white/75">
             Strategic frameworks, digital intelligence, and actionable
             insights designed to help ambitious businesses scale with
             confidence.
@@ -80,7 +80,7 @@ export const Insights = () => {
                 {item.title}
               </h3>
 
-              <p className="mt-5 text-sm leading-8 text-white/60">
+              <p className="mt-5 text-sm leading-8 text-white/75">
                 Discover practical strategies, proven frameworks, and
                 data-driven approaches used by high-growth businesses.
               </p>
@@ -91,7 +91,7 @@ export const Insights = () => {
               <div className="mb-5 h-px w-full bg-gradient-to-r from-[#D4AF37]/40 to-transparent" />
 
               <div className="flex items-center justify-between">
-                <span className="text-sm text-white/50">
+                <span className="text-sm text-white/75">
                   Read Article
                 </span>
 
@@ -103,6 +103,6 @@ export const Insights = () => {
           </div>
         ))}
       </div>
-    </motion.section>
+    </m.section>
   );
 };

@@ -17,3 +17,13 @@ html {
     padding-inline: 32px;
   }
 }
+
+body { margin: 0; background: #050505; color: white; }
+:focus-visible { outline: 3px solid #F4D03F; outline-offset: 4px; }
+section[id], main { scroll-margin-top: 5rem; }
+.skip-link { position: fixed; top: 8px; left: 8px; z-index: 100; padding: 12px 20px; background: #fff; color: #050505; transform: translateY(-150%); }
+.skip-link:focus { transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

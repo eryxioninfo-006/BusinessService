@@ -1,9 +1,9 @@
-import { motion, useInView } from "framer-motion";
+import { m, useInView } from "framer-motion";
 import { useRef } from "react";
 
 export const Contact = () => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { margin: "-100px" });
+  const isInView = useInView(ref, { once: true, margin: "0px" });
   const email = import.meta.env.VITE_CONFIG_EMAIL;
   const mobileNumber = import.meta.env.VITE_CONFIG_MOBILE_NUMBER;
   const formUrl = import.meta.env.VITE_CONFIG_FORM_URL;
@@ -17,7 +17,7 @@ export const Contact = () => {
   }
 
   return (
-    <motion.section
+    <m.section
       ref={ref}
       id="contact"
       initial={{ opacity: 0, y: 40 }}
@@ -38,7 +38,7 @@ export const Contact = () => {
             Exceptional Together.
           </h2>
 
-          <p className="mx-auto mt-8 max-w-2xl text-sm leading-8 text-white/60">
+          <p className="mx-auto mt-8 max-w-2xl text-sm leading-8 text-white/75">
             Whether you're launching a new venture, scaling an existing
             business, or transforming your digital presence, Eryxion is ready
             to help you achieve measurable growth.
@@ -89,6 +89,6 @@ export const Contact = () => {
           </div>
         </div>
       </div>
-    </motion.section>
+    </m.section>
   );
 };

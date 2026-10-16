@@ -1,4 +1,4 @@
-import { motion, useInView } from "framer-motion";
+import { m, useInView } from "framer-motion";
 import { useRef } from "react";
 import instagramIcon from "../assets/instagram.png";
 import linkedinIcon from "../assets/linkedin.png";
@@ -13,7 +13,7 @@ import emailIcon from "../assets/communication.png";
 
 export const Footer = () => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { margin: "-100px" });
+  const isInView = useInView(ref, { once: true, margin: "0px" });
   const mobileNumber = import.meta.env.VITE_CONFIG_MOBILE_NUMBER;
   const email = import.meta.env.VITE_CONFIG_EMAIL;
   const instagram = `https://www.instagram.com/${import.meta.env.VITE_CONFIG_INSTAGRAM_ID}/`;
@@ -22,14 +22,17 @@ export const Footer = () => {
   const socialLinks = [
     {
       icon: linkedinIcon,
+      name: "LinkedIn",
       href: linkedInUrl,
     },
     {
       icon: instagramIcon,
+      name: "Instagram",
       href: instagram,
     },
     {
       icon: xIcon,
+      name: "X",
       href: "#",
     },
   ];
@@ -58,7 +61,7 @@ export const Footer = () => {
   ]
 
   return (
-    <motion.footer
+    <m.footer
       ref={ref}
       initial={{ opacity: 0, y: 40 }}
       animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
@@ -79,7 +82,7 @@ export const Footer = () => {
               Eryxion
             </h2>
 
-            <p className="mt-5 text-sm leading-8 text-white/60">
+            <p className="mt-5 text-sm leading-8 text-white/75">
               A premium digital transformation agency helping ambitious brands
               scale through technology, automation, strategy, and design.
             </p>
@@ -91,7 +94,7 @@ export const Footer = () => {
               Services
             </h3>
 
-            <ul className="mt-5 space-y-3 text-sm text-white/60">
+            <ul className="mt-5 space-y-3 text-sm text-white/75">
               <li>Website Development</li>
               <li>Digital Marketing</li>
               <li>Analytics & Intelligence</li>
@@ -106,12 +109,12 @@ export const Footer = () => {
               Company
             </h3>
 
-            <ul className="mt-5 space-y-3 text-sm text-white/60">
+            <ul className="mt-5 space-y-3 text-sm text-white/75">
               {navbarOptions.map((option) => {
                 return (
                   <li key={option.link}>
                     <div className="flex items-center gap-2">
-                      <img src={option.icon} alt={option.name} className="w-5 h-5" />
+                      <img loading="lazy" decoding="async" width={48} height={48} src={option.icon} alt={option.name} className="w-5 h-5" />
                       <a href={option.link}>{option.name}</a>
                     </div>
                   </li>
@@ -126,17 +129,17 @@ export const Footer = () => {
               Contact
             </h3>
 
-            <div className="mt-5 space-y-3 text-sm text-white/60">
+            <div className="mt-5 space-y-3 text-sm text-white/75">
               <div className="flex items-center gap-2">
-                <img src={emailIcon} alt="Email" className="w-5 h-5" />
+                <img loading="lazy" decoding="async" width={48} height={48} src={emailIcon} alt="Email" className="w-5 h-5" />
                 <p>{email}</p>
               </div>
               <div className="flex items-center gap-2">
-                <img src={phoneIcon} alt="Phone" className="w-5 h-5" />
+                <img loading="lazy" decoding="async" width={48} height={48} src={phoneIcon} alt="Phone" className="w-5 h-5" />
                 <p>+91 {mobileNumber}</p>
               </div>
               <div className="flex items-center gap-2">
-                <img src={locationIcon} alt="Location" className="w-5 h-5" />
+                <img loading="lazy" decoding="async" width={48} height={48} src={locationIcon} alt="Location" className="w-5 h-5" />
                 <p>Tamil Nadu, India</p>
               </div>
             </div>
@@ -151,7 +154,7 @@ export const Footer = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <img src={links.icon} alt={links.href} className="w-6 h-6" />
+                    <img loading="lazy" decoding="async" width={48} height={48} src={links.icon} alt={links.name} className="w-6 h-6" />
                   </a>
                 )
               })}
@@ -160,7 +163,7 @@ export const Footer = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-[#D4AF37]/10 py-6 text-sm text-white/40 md:flex-row">
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-[#D4AF37]/10 py-6 text-sm text-white/75 md:flex-row">
           <p>
             © {new Date().getFullYear()} Eryxion. All rights reserved.
           </p>
@@ -170,6 +173,6 @@ export const Footer = () => {
           </p>
         </div>
       </div>
-    </motion.footer>
+    </m.footer>
   );
 };

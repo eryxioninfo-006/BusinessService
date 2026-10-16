@@ -19,11 +19,13 @@ export default function EryxionWebsite() {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,#050505_85%)]" />
       </div> */}
 
+      <a className="skip-link" href="#main-content">Skip to main content</a>
       {/* Navigation */}
       <Navbar />
 
       <FloatingLogo />
 
+      <main id="main-content" tabIndex={-1}>
       {/* Hero */}
       <LandingPage />
 
@@ -42,6 +44,7 @@ export default function EryxionWebsite() {
       {/* Contact */}
       <Contact />
 
+      </main>
       {/* Footer */}
       <Footer />
     </div>

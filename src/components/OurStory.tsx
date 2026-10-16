@@ -1,4 +1,4 @@
-import { motion, useInView } from "framer-motion";
+import { m, useInView } from "framer-motion";
 import { useRef } from "react";
 import strategicPartnerships from "../assets/strategic-partnerships.png";
 import execution from "../assets/strategic.png";
@@ -6,10 +6,10 @@ import designThinking from "../assets/design-thinking.png";
 
 export const OurStory = () => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { margin: "-100px" });
+  const isInView = useInView(ref, { once: true, margin: "0px" });
 
   return (
-    <motion.section
+    <m.section
       ref={ref}
       id="about"
       initial={{ opacity: 0, y: 50 }}
@@ -45,7 +45,7 @@ export const OurStory = () => {
               cutting-edge technology, and measurable business outcomes.
             </p>
 
-            <p className="mt-7 text-[16px] leading-8 text-white/60">
+            <p className="mt-7 text-[16px] leading-8 text-white/75">
               Rather than delivering isolated services, we architect complete
               growth ecosystems. Every website, automation workflow, marketing
               strategy, and analytics framework is designed to work together,
@@ -56,21 +56,21 @@ export const OurStory = () => {
               <div className="grid grid-cols-3 gap-6">
                 <div>
                   <h3 className="text-3xl font-black text-[#D4AF37]">120+</h3>
-                  <p className="mt-2 text-xs uppercase tracking-[0.15em] text-white/40">
+                  <p className="mt-2 text-xs uppercase tracking-[0.15em] text-white/75">
                     Projects
                   </p>
                 </div>
 
                 <div>
                   <h3 className="text-3xl font-black text-[#D4AF37]">98%</h3>
-                  <p className="mt-2 text-xs uppercase tracking-[0.15em] text-white/40">
+                  <p className="mt-2 text-xs uppercase tracking-[0.15em] text-white/75">
                     Retention
                   </p>
                 </div>
 
                 <div>
                   <h3 className="text-3xl font-black text-[#D4AF37]">24/7</h3>
-                  <p className="mt-2 text-xs uppercase tracking-[0.15em] text-white/40">
+                  <p className="mt-2 text-xs uppercase tracking-[0.15em] text-white/75">
                     Support
                   </p>
                 </div>
@@ -82,14 +82,14 @@ export const OurStory = () => {
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             <div className="group rounded-[28px] border border-[#D4AF37]/10 bg-[#111111] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#D4AF37]/30 hover:shadow-[0_0_30px_rgba(212,175,55,0.08)]">
               <div className="flex h-12 w-12 items-center justify-center">
-                <img src={designThinking} alt="Strategic Thinking" className="h-12 w-12" />
+                <img loading="lazy" decoding="async" width={48} height={48} src={designThinking} alt="Strategic Thinking" className="h-12 w-12" />
               </div>
 
               <h3 className="mt-6 text-lg font-bold">
                 Strategic Thinking
               </h3>
 
-              <p className="mt-4 text-sm leading-7 text-white/55">
+              <p className="mt-4 text-sm leading-7 text-white/75">
                 Every decision is guided by long-term business objectives rather
                 than short-term trends.
               </p>
@@ -97,14 +97,14 @@ export const OurStory = () => {
 
             <div className="group rounded-[28px] border border-[#D4AF37]/10 bg-[#111111] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#D4AF37]/30 hover:shadow-[0_0_30px_rgba(212,175,55,0.08)]">
               <div className="flex h-12 w-12 items-center justify-center">
-                <img src={execution} alt="Precision Execution" className="h-12 w-12" />
+                <img loading="lazy" decoding="async" width={48} height={48} src={execution} alt="Precision Execution" className="h-12 w-12" />
               </div>
 
               <h3 className="mt-6 text-lg font-bold">
                 Precision Execution
               </h3>
 
-              <p className="mt-4 text-sm leading-7 text-white/55">
+              <p className="mt-4 text-sm leading-7 text-white/75">
                 From design to deployment, every detail is crafted with
                 excellence and consistency.
               </p>
@@ -112,14 +112,14 @@ export const OurStory = () => {
 
             <div className="group rounded-[28px] border border-[#D4AF37]/10 bg-[#111111] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#D4AF37]/30 hover:shadow-[0_0_30px_rgba(212,175,55,0.08)]">
               <div className="flex h-12 w-12 items-center justify-center">
-                <img src={strategicPartnerships} alt="Enduring Partnerships" className="h-12 w-12" />
+                <img loading="lazy" decoding="async" width={48} height={48} src={strategicPartnerships} alt="Enduring Partnerships" className="h-12 w-12" />
               </div>
 
               <h3 className="mt-6 text-lg font-bold">
                 Enduring Partnerships
               </h3>
 
-              <p className="mt-4 text-sm leading-7 text-white/55">
+              <p className="mt-4 text-sm leading-7 text-white/75">
                 We operate as a trusted extension of your team, invested in your
                 long-term success.
               </p>
@@ -127,6 +127,6 @@ export const OurStory = () => {
           </div>
         </div>
       </div>
-    </motion.section>
+    </m.section>
   );
 };

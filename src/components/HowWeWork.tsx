@@ -1,4 +1,4 @@
-import { motion, useInView } from "framer-motion";
+import { m, useInView } from "framer-motion";
 import { useRef } from "react";
 import optimization from "../assets/speed-radar.png";
 import execution from "../assets/execution.png";
@@ -7,7 +7,7 @@ import discovery from "../assets/research.png";
 
 export const HowWeWork = () => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { margin: "-100px" });
+  const isInView = useInView(ref, { once: true, margin: "0px" });
 
   const steps = [
     {
@@ -37,7 +37,7 @@ export const HowWeWork = () => {
   ];
 
   return (
-    <motion.section
+    <m.section
       ref={ref}
       id="process"
       initial={{ opacity: 0, y: 40 }}
@@ -58,7 +58,7 @@ export const HowWeWork = () => {
           Exceptional Results.
         </h2>
 
-        <p className="mt-6 text-sm leading-8 text-white/60">
+        <p className="mt-6 text-sm leading-8 text-white/75">
           Every engagement follows a structured methodology designed to
           transform vision into measurable business outcomes.
         </p>
@@ -78,14 +78,14 @@ export const HowWeWork = () => {
 
             {/* Small Badge */}
             <div className="inline-flex h-12 w-12 items-center justify-center text-sm font-semibold text-[#D4AF37]">
-              <img src={step.image} alt={step.title} className="h-12 w-12" />
+              <img loading="lazy" decoding="async" width={48} height={48} src={step.image} alt={step.title} className="h-12 w-12" />
             </div>
 
             {/* Content */}
             <div className="mt-6 flex flex-1 flex-col">
               <h3 className="text-2xl font-black">{step.title}</h3>
 
-              <p className="mt-5 text-sm leading-8 text-white/60">
+              <p className="mt-5 text-sm leading-8 text-white/75">
                 {step.desc}
               </p>
             </div>
@@ -97,6 +97,6 @@ export const HowWeWork = () => {
           </div>
         ))}
       </div>
-    </motion.section>
+    </m.section>
   );
 };

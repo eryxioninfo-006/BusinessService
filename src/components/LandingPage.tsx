@@ -1,18 +1,18 @@
-import { motion, useInView } from "framer-motion";
+import { m, useInView } from "framer-motion";
 import { useRef } from "react";
 
 export const LandingPage = () => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { margin: "-100px" });
+  const isInView = useInView(ref, { once: true, margin: "0px" });
 
   return (
-    <motion.section
+    <m.section
       ref={ref}
-      initial={{ opacity: 0, y: 50 }}
+      initial={false}
       animate={
         isInView
           ? { opacity: 1, y: 0 }
-          : { opacity: 0, y: 50 }
+          : { opacity: 1, y: 0 }
       }
       transition={{ duration: 0.7, ease: "easeOut" }}
       className="relative min-h-screen overflow-hidden bg-black text-white"
@@ -48,7 +48,7 @@ export const LandingPage = () => {
           </h1>
 
           {/* Description */}
-          <p className="mt-8 max-w-2xl text-[15px] leading-8 text-white/65 lg:text-[16px]">
+          <p className="mt-8 max-w-2xl text-[15px] leading-8 text-white/75 lg:text-[16px]">
             Eryxion crafts high-performance digital ecosystems that blend
             strategy, technology, automation, design, and analytics into
             scalable solutions that accelerate business growth and create
@@ -72,11 +72,11 @@ export const LandingPage = () => {
               },
             ].map((item) => (
               <div key={item.label}>
-                <h3 className="text-[30px] font-black tracking-tight text-[#D4AF37]">
+                <p className="text-[30px] font-black tracking-tight text-[#D4AF37]">
                   {item.value}
-                </h3>
+                </p>
 
-                <p className="mt-2 text-xs uppercase tracking-[0.15em] text-white/40">
+                <p className="mt-2 text-xs uppercase tracking-[0.15em] text-white/75">
                   {item.label}
                 </p>
               </div>
@@ -96,7 +96,7 @@ export const LandingPage = () => {
           <div className="absolute bottom-[10%] left-[15%] h-[300px] w-[300px] rounded-full bg-[#D4AF37]/5 blur-[120px]" />
 
           {/* Dashboard */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, scale: 0.92, x: 40 }}
             animate={
               isInView
@@ -126,7 +126,7 @@ export const LandingPage = () => {
                 <div className="h-2.5 w-2.5 rounded-full bg-green-400" />
               </div>
 
-              <p className="text-[10px] uppercase tracking-[0.3em] text-[#D4AF37]/70">
+              <p className="text-[10px] uppercase tracking-[0.3em] text-[#D4AF37]">
                 Growth Intelligence
               </p>
             </div>
@@ -141,9 +141,9 @@ export const LandingPage = () => {
                       Revenue Growth
                     </p>
 
-                    <h2 className="mt-5 text-6xl font-black tracking-tight xl:text-7xl">
+                    <p className="mt-5 text-6xl font-black tracking-tight xl:text-7xl">
                       240%
-                    </h2>
+                    </p>
                   </div>
 
                   <div className="rounded-full border border-[#D4AF37]/20 bg-[#D4AF37]/10 px-4 py-2 text-xs font-medium text-[#D4AF37]">
@@ -153,7 +153,7 @@ export const LandingPage = () => {
 
                 {/* Progress */}
                 <div className="mt-7 h-2 overflow-hidden rounded-full bg-white/5">
-                  <motion.div
+                  <m.div
                     initial={{ width: 0 }}
                     animate={isInView ? { width: "84%" } : { width: 0 }}
                     transition={{
@@ -169,29 +169,29 @@ export const LandingPage = () => {
               {/* Two Cards */}
               <div className="grid grid-cols-2 gap-5">
                 <div className="rounded-[26px] border border-[#D4AF37]/10 bg-[#151515] p-6">
-                  <p className="text-xs uppercase tracking-[0.2em] text-white/40">
+                  <p className="text-xs uppercase tracking-[0.2em] text-white/75">
                     Automation
                   </p>
 
-                  <h3 className="mt-4 text-2xl font-bold text-[#D4AF37]">
+                  <p className="mt-4 text-2xl font-bold text-[#D4AF37]">
                     AI Powered
-                  </h3>
+                  </p>
 
-                  <p className="mt-3 text-sm leading-6 text-white/40">
+                  <p className="mt-3 text-sm leading-6 text-white/75">
                     Intelligent workflows built for scale.
                   </p>
                 </div>
 
                 <div className="rounded-[26px] border border-[#D4AF37]/10 bg-[#151515] p-6">
-                  <p className="text-xs uppercase tracking-[0.2em] text-white/40">
+                  <p className="text-xs uppercase tracking-[0.2em] text-white/75">
                     Analytics
                   </p>
 
-                  <h3 className="mt-4 text-2xl font-bold text-[#D4AF37]">
+                  <p className="mt-4 text-2xl font-bold text-[#D4AF37]">
                     Real-Time
-                  </h3>
+                  </p>
 
-                  <p className="mt-3 text-sm leading-6 text-white/40">
+                  <p className="mt-3 text-sm leading-6 text-white/75">
                     Data-driven business intelligence.
                   </p>
                 </div>
@@ -207,7 +207,7 @@ export const LandingPage = () => {
                   <div className="h-2 w-2 rounded-full bg-[#D4AF37] shadow-[0_0_12px_rgba(212,175,55,0.8)]" />
                 </div>
 
-                <p className="mt-4 max-w-xl text-sm leading-7 text-white/60">
+                <p className="mt-4 max-w-xl text-sm leading-7 text-white/75">
                   Enterprise-grade digital systems designed for ambitious
                   businesses seeking sustainable growth, operational
                   excellence, and market leadership.
@@ -217,7 +217,7 @@ export const LandingPage = () => {
               {/* Bottom Metrics */}
               <div className="grid grid-cols-3 gap-4">
                 <div className="rounded-2xl border border-white/5 bg-white/[0.02] p-4">
-                  <p className="text-[10px] uppercase tracking-wider text-white/30">
+                  <p className="text-[10px] uppercase tracking-wider text-white/75">
                     Efficiency
                   </p>
                   <p className="mt-2 text-xl font-bold text-white">
@@ -226,7 +226,7 @@ export const LandingPage = () => {
                 </div>
 
                 <div className="rounded-2xl border border-white/5 bg-white/[0.02] p-4">
-                  <p className="text-[10px] uppercase tracking-wider text-white/30">
+                  <p className="text-[10px] uppercase tracking-wider text-white/75">
                     Performance
                   </p>
                   <p className="mt-2 text-xl font-bold text-white">
@@ -235,7 +235,7 @@ export const LandingPage = () => {
                 </div>
 
                 <div className="rounded-2xl border border-white/5 bg-white/[0.02] p-4">
-                  <p className="text-[10px] uppercase tracking-wider text-white/30">
+                  <p className="text-[10px] uppercase tracking-wider text-white/75">
                     Scale
                   </p>
                   <p className="mt-2 text-xl font-bold text-white">
@@ -244,9 +244,9 @@ export const LandingPage = () => {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </div>
-    </motion.section>
+    </m.section>
   );
 };
