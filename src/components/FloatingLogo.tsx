@@ -1,4 +1,4 @@
-import whatsapp from "../assets/whatsapp.png";
+import whatsapp from "../assets/whatsapp.webp";
 
 const FloatingLogo = () => {
   const whatsAppNumber = import.meta.env.VITE_CONFIG_WHATSAPP_NUMBER
@@ -9,12 +9,15 @@ const FloatingLogo = () => {
   return (
     <div className="fixed bottom-6 right-6 z-50">
       {/* Outer Glow */}
-      <div className="absolute inset-0 animate-ping rounded-full bg-green-500/30 blur-md" />
+      <div aria-hidden="true" className="absolute inset-0 animate-ping rounded-full bg-green-500/30 blur-md" />
 
       {/* Constant Glow */}
-      <div className="absolute inset-0 rounded-full bg-green-500/20 blur-xl" />
+      <div aria-hidden="true" className="absolute inset-0 rounded-full bg-green-500/20 blur-xl" />
 
       <button
+        type="button"
+        onClick={openWhatsapp}
+        aria-label="Chat with us on WhatsApp"
         className="
           relative
           flex
@@ -36,9 +39,11 @@ const FloatingLogo = () => {
       >
         <img
           src={whatsapp}
-          alt="WhatsApp"
+          alt=""
+          width={40}
+          height={40}
+          decoding="async"
           className="h-10 w-10 object-contain"
-          onClick={openWhatsapp}
         />
       </button>
     </div>

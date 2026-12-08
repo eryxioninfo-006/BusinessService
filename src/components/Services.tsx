@@ -1,11 +1,11 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import webImage from '../assets/codetags.png';
-import automation from '../assets/automation.png';
-import digitalMarketing from '../assets/bullhorn.png';
-import businessConsulting from '../assets/conversation.png';
-import analysis from '../assets/analysis.png';
-import creativeDesign from '../assets/design-thinking.png';
+import webImage from '../assets/codetags.webp';
+import automation from '../assets/automation.webp';
+import digitalMarketing from '../assets/bullhorn.webp';
+import businessConsulting from '../assets/conversation.webp';
+import analysis from '../assets/analysis.webp';
+import creativeDesign from '../assets/design-thinking.webp';
 
 export const Services = () => {
   const ref = useRef(null);
@@ -93,7 +93,15 @@ export const Services = () => {
 
             {/* Icon */}
             <div className="flex h-14 w-14 items-center justify-center">
-              <img src={service.image} />
+              <img
+                src={service.image}
+                alt=""
+                width={56}
+                height={56}
+                loading="lazy"
+                decoding="async"
+                className="h-14 w-14 object-contain"
+              />
             </div>
 
             {/* Title */}

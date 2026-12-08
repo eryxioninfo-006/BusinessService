@@ -1,9 +1,9 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import optimization from "../assets/speed-radar.png";
-import execution from "../assets/execution.png";
-import strategy from "../assets/strategy.png";
-import discovery from "../assets/research.png";
+import optimization from "../assets/speed-radar.webp";
+import execution from "../assets/execution.webp";
+import strategy from "../assets/strategy.webp";
+import discovery from "../assets/research.webp";
 
 export const HowWeWork = () => {
   const ref = useRef(null);
@@ -78,7 +78,15 @@ export const HowWeWork = () => {
 
             {/* Small Badge */}
             <div className="inline-flex h-12 w-12 items-center justify-center text-sm font-semibold text-[#D4AF37]">
-              <img src={step.image} alt={step.title} className="h-12 w-12" />
+              <img
+                src={step.image}
+                alt=""
+                width={48}
+                height={48}
+                loading="lazy"
+                decoding="async"
+                className="h-12 w-12"
+              />
             </div>
 
             {/* Content */}

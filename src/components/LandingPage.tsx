@@ -31,7 +31,7 @@ export const LandingPage = () => {
           <div className="inline-flex items-center gap-3 rounded-full border border-[#D4AF37]/20 bg-[#D4AF37]/5 px-4 py-2 backdrop-blur-xl">
             <div className="h-2 w-2 rounded-full bg-[#D4AF37] shadow-[0_0_15px_rgba(212,175,55,0.8)]" />
 
-            <span className="text-[10px] font-medium uppercase tracking-[0.28em] text-[#D4AF37]">
+            <span className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#D4AF37]">
               Premium Digital Transformation Agency
             </span>
           </div>
@@ -72,11 +72,11 @@ export const LandingPage = () => {
               },
             ].map((item) => (
               <div key={item.label}>
-                <h3 className="text-[30px] font-black tracking-tight text-[#D4AF37]">
+                <p className="text-[30px] font-black tracking-tight text-[#D4AF37]">
                   {item.value}
-                </h3>
+                </p>
 
-                <p className="mt-2 text-xs uppercase tracking-[0.15em] text-white/40">
+                <p className="mt-2 text-xs uppercase tracking-[0.15em] text-white/70">
                   {item.label}
                 </p>
               </div>
@@ -126,7 +126,7 @@ export const LandingPage = () => {
                 <div className="h-2.5 w-2.5 rounded-full bg-green-400" />
               </div>
 
-              <p className="text-[10px] uppercase tracking-[0.3em] text-[#D4AF37]/70">
+              <p className="text-[11px] uppercase tracking-[0.3em] text-[#D4AF37]/80">
                 Growth Intelligence
               </p>
             </div>
@@ -137,13 +137,13 @@ export const LandingPage = () => {
               <div className="rounded-[30px] border border-[#D4AF37]/15 bg-gradient-to-br from-[#D4AF37]/15 to-[#D4AF37]/5 p-7">
                 <div className="flex items-start justify-between">
                   <div>
-                    <p className="text-[10px] uppercase tracking-[0.3em] text-[#D4AF37]">
+                    <p className="text-[11px] uppercase tracking-[0.3em] text-[#D4AF37]">
                       Revenue Growth
                     </p>
 
-                    <h2 className="mt-5 text-6xl font-black tracking-tight xl:text-7xl">
+                    <p className="mt-5 text-6xl font-black tracking-tight xl:text-7xl">
                       240%
-                    </h2>
+                    </p>
                   </div>
 
                   <div className="rounded-full border border-[#D4AF37]/20 bg-[#D4AF37]/10 px-4 py-2 text-xs font-medium text-[#D4AF37]">
@@ -169,29 +169,29 @@ export const LandingPage = () => {
               {/* Two Cards */}
               <div className="grid grid-cols-2 gap-5">
                 <div className="rounded-[26px] border border-[#D4AF37]/10 bg-[#151515] p-6">
-                  <p className="text-xs uppercase tracking-[0.2em] text-white/40">
+                  <p className="text-xs uppercase tracking-[0.2em] text-white/70">
                     Automation
                   </p>
 
-                  <h3 className="mt-4 text-2xl font-bold text-[#D4AF37]">
+                  <p className="mt-4 text-2xl font-bold text-[#D4AF37]">
                     AI Powered
-                  </h3>
+                  </p>
 
-                  <p className="mt-3 text-sm leading-6 text-white/40">
+                  <p className="mt-3 text-sm leading-6 text-white/70">
                     Intelligent workflows built for scale.
                   </p>
                 </div>
 
                 <div className="rounded-[26px] border border-[#D4AF37]/10 bg-[#151515] p-6">
-                  <p className="text-xs uppercase tracking-[0.2em] text-white/40">
+                  <p className="text-xs uppercase tracking-[0.2em] text-white/70">
                     Analytics
                   </p>
 
-                  <h3 className="mt-4 text-2xl font-bold text-[#D4AF37]">
+                  <p className="mt-4 text-2xl font-bold text-[#D4AF37]">
                     Real-Time
-                  </h3>
+                  </p>
 
-                  <p className="mt-3 text-sm leading-6 text-white/40">
+                  <p className="mt-3 text-sm leading-6 text-white/70">
                     Data-driven business intelligence.
                   </p>
                 </div>
@@ -217,7 +217,7 @@ export const LandingPage = () => {
               {/* Bottom Metrics */}
               <div className="grid grid-cols-3 gap-4">
                 <div className="rounded-2xl border border-white/5 bg-white/[0.02] p-4">
-                  <p className="text-[10px] uppercase tracking-wider text-white/30">
+                  <p className="text-[11px] uppercase tracking-wider text-white/70">
                     Efficiency
                   </p>
                   <p className="mt-2 text-xl font-bold text-white">
@@ -226,7 +226,7 @@ export const LandingPage = () => {
                 </div>
 
                 <div className="rounded-2xl border border-white/5 bg-white/[0.02] p-4">
-                  <p className="text-[10px] uppercase tracking-wider text-white/30">
+                  <p className="text-[11px] uppercase tracking-wider text-white/70">
                     Performance
                   </p>
                   <p className="mt-2 text-xl font-bold text-white">
@@ -235,7 +235,7 @@ export const LandingPage = () => {
                 </div>
 
                 <div className="rounded-2xl border border-white/5 bg-white/[0.02] p-4">
-                  <p className="text-[10px] uppercase tracking-wider text-white/30">
+                  <p className="text-[11px] uppercase tracking-wider text-white/70">
                     Scale
                   </p>
                   <p className="mt-2 text-xl font-bold text-white">

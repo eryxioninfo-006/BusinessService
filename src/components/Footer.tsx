@@ -1,15 +1,15 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import instagramIcon from "../assets/instagram.png";
-import linkedinIcon from "../assets/linkedin.png";
-import xIcon from "../assets/twitter.png";
-import portfolioIcon from "../assets/portfolio.png";
-import howWeWorkIcon from "../assets/work.png";
-import servicesIcon from "../assets/customer-service.png";
-import ourStoryIcon from "../assets/reading-book.png";
-import locationIcon from "../assets/map.png";
-import phoneIcon from "../assets/contact-information.png";
-import emailIcon from "../assets/communication.png";
+import instagramIcon from "../assets/instagram.webp";
+import linkedinIcon from "../assets/linkedin.webp";
+import xIcon from "../assets/twitter.webp";
+import portfolioIcon from "../assets/portfolio.webp";
+import howWeWorkIcon from "../assets/work.webp";
+import servicesIcon from "../assets/customer-service.webp";
+import ourStoryIcon from "../assets/reading-book.webp";
+import locationIcon from "../assets/map.webp";
+import phoneIcon from "../assets/contact-information.webp";
+import emailIcon from "../assets/communication.webp";
 
 export const Footer = () => {
   const ref = useRef(null);
@@ -21,14 +21,17 @@ export const Footer = () => {
 
   const socialLinks = [
     {
+      name: "LinkedIn",
       icon: linkedinIcon,
       href: linkedInUrl,
     },
     {
+      name: "Instagram",
       icon: instagramIcon,
       href: instagram,
     },
     {
+      name: "X (Twitter)",
       icon: xIcon,
       href: "#",
     },
@@ -111,7 +114,7 @@ export const Footer = () => {
                 return (
                   <li key={option.link}>
                     <div className="flex items-center gap-2">
-                      <img src={option.icon} alt={option.name} className="w-5 h-5" />
+                      <img src={option.icon} alt="" width={20} height={20} loading="lazy" decoding="async" className="w-5 h-5" />
                       <a href={option.link}>{option.name}</a>
                     </div>
                   </li>
@@ -128,15 +131,15 @@ export const Footer = () => {
 
             <div className="mt-5 space-y-3 text-sm text-white/60">
               <div className="flex items-center gap-2">
-                <img src={emailIcon} alt="Email" className="w-5 h-5" />
+                <img src={emailIcon} alt="" width={20} height={20} loading="lazy" decoding="async" className="w-5 h-5" />
                 <p>{email}</p>
               </div>
               <div className="flex items-center gap-2">
-                <img src={phoneIcon} alt="Phone" className="w-5 h-5" />
+                <img src={phoneIcon} alt="" width={20} height={20} loading="lazy" decoding="async" className="w-5 h-5" />
                 <p>+91 {mobileNumber}</p>
               </div>
               <div className="flex items-center gap-2">
-                <img src={locationIcon} alt="Location" className="w-5 h-5" />
+                <img src={locationIcon} alt="" width={20} height={20} loading="lazy" decoding="async" className="w-5 h-5" />
                 <p>Tamil Nadu, India</p>
               </div>
             </div>
@@ -145,13 +148,14 @@ export const Footer = () => {
               {socialLinks.map((links)=> {
                 return (
                   <a
-                    key={links.href}
+                    key={links.name}
                     href={links.href}
+                    aria-label={links.name}
                     className="transition hover:text-[#D4AF37]"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <img src={links.icon} alt={links.href} className="w-6 h-6" />
+                    <img src={links.icon} alt="" width={24} height={24} loading="lazy" decoding="async" className="w-6 h-6" />
                   </a>
                 )
               })}
@@ -160,7 +164,7 @@ export const Footer = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-[#D4AF37]/10 py-6 text-sm text-white/40 md:flex-row">
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-[#D4AF37]/10 py-6 text-sm text-white/70 md:flex-row">
           <p>
             © {new Date().getFullYear()} Eryxion. All rights reserved.
           </p>

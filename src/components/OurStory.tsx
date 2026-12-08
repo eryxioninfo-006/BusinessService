@@ -1,8 +1,8 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import strategicPartnerships from "../assets/strategic-partnerships.png";
-import execution from "../assets/strategic.png";
-import designThinking from "../assets/design-thinking.png";
+import strategicPartnerships from "../assets/strategic-partnerships.webp";
+import execution from "../assets/strategic.webp";
+import designThinking from "../assets/design-thinking.webp";
 
 export const OurStory = () => {
   const ref = useRef(null);
@@ -55,22 +55,22 @@ export const OurStory = () => {
             <div className="mt-8 border-t border-[#D4AF37]/10 pt-8">
               <div className="grid grid-cols-3 gap-6">
                 <div>
-                  <h3 className="text-3xl font-black text-[#D4AF37]">120+</h3>
-                  <p className="mt-2 text-xs uppercase tracking-[0.15em] text-white/40">
+                  <p className="text-3xl font-black text-[#D4AF37]">120+</p>
+                  <p className="mt-2 text-xs uppercase tracking-[0.15em] text-white/70">
                     Projects
                   </p>
                 </div>
 
                 <div>
-                  <h3 className="text-3xl font-black text-[#D4AF37]">98%</h3>
-                  <p className="mt-2 text-xs uppercase tracking-[0.15em] text-white/40">
+                  <p className="text-3xl font-black text-[#D4AF37]">98%</p>
+                  <p className="mt-2 text-xs uppercase tracking-[0.15em] text-white/70">
                     Retention
                   </p>
                 </div>
 
                 <div>
-                  <h3 className="text-3xl font-black text-[#D4AF37]">24/7</h3>
-                  <p className="mt-2 text-xs uppercase tracking-[0.15em] text-white/40">
+                  <p className="text-3xl font-black text-[#D4AF37]">24/7</p>
+                  <p className="mt-2 text-xs uppercase tracking-[0.15em] text-white/70">
                     Support
                   </p>
                 </div>
@@ -82,7 +82,7 @@ export const OurStory = () => {
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             <div className="group rounded-[28px] border border-[#D4AF37]/10 bg-[#111111] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#D4AF37]/30 hover:shadow-[0_0_30px_rgba(212,175,55,0.08)]">
               <div className="flex h-12 w-12 items-center justify-center">
-                <img src={designThinking} alt="Strategic Thinking" className="h-12 w-12" />
+                <img src={designThinking} alt="" width={48} height={48} loading="lazy" decoding="async" className="h-12 w-12" />
               </div>
 
               <h3 className="mt-6 text-lg font-bold">
@@ -97,7 +97,7 @@ export const OurStory = () => {
 
             <div className="group rounded-[28px] border border-[#D4AF37]/10 bg-[#111111] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#D4AF37]/30 hover:shadow-[0_0_30px_rgba(212,175,55,0.08)]">
               <div className="flex h-12 w-12 items-center justify-center">
-                <img src={execution} alt="Precision Execution" className="h-12 w-12" />
+                <img src={execution} alt="" width={48} height={48} loading="lazy" decoding="async" className="h-12 w-12" />
               </div>
 
               <h3 className="mt-6 text-lg font-bold">
@@ -112,7 +112,7 @@ export const OurStory = () => {
 
             <div className="group rounded-[28px] border border-[#D4AF37]/10 bg-[#111111] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#D4AF37]/30 hover:shadow-[0_0_30px_rgba(212,175,55,0.08)]">
               <div className="flex h-12 w-12 items-center justify-center">
-                <img src={strategicPartnerships} alt="Enduring Partnerships" className="h-12 w-12" />
+                <img src={strategicPartnerships} alt="" width={48} height={48} loading="lazy" decoding="async" className="h-12 w-12" />
               </div>
 
               <h3 className="mt-6 text-lg font-bold">

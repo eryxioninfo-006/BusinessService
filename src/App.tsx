@@ -2,7 +2,8 @@ import "./App.css";
 import EryxionWebsite from "./components/ErixiyonWebsite";
 import { useState, useEffect } from "react";
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
-import logo from "./assets/EryxionLogo.jpeg";
+// Served from /public so it can be preloaded in index.html (the LCP image)
+const logo = "/logo.webp";
 
 function App() {
   const [loading, setLoading] = useState(true);
@@ -27,6 +28,11 @@ function App() {
               <motion.img
                 layoutId="eryxion-logo"
                 src={logo}
+                alt="Eryxion logo"
+                width={320}
+                height={320}
+                fetchPriority="high"
+                decoding="async"
                 className="h-80 w-80"
                 initial={{
                   scale: 4,
@@ -39,6 +45,8 @@ function App() {
                 transition={{
                   duration: 2,
                   ease: [0.16, 1, 0.3, 1],
+                  // Fade in quickly so the logo counts as painted almost immediately
+                  opacity: { duration: 0.25 },
                 }}
               />
             </motion.div>
