@@ -8,32 +8,41 @@ export const Portfolio = () => {
   const portfolio = [
     {
       title: "Luxury Real Estate Platform",
+      alt: "Luxury real estate platform website on a laptop",
       category: "Web Development",
       result: "+240% Lead Growth",
       description:
         "A premium real estate platform engineered to generate qualified leads and deliver exceptional customer experiences.",
       image:
-        "https://images.unsplash.com/photo-1494526585095-c41746248156?q=80&w=1600&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1494526585095-c41746248156",
     },
     {
       title: "Executive AI Dashboard",
+      alt: "Business analytics dashboard with growth charts",
       category: "Analytics & Intelligence",
       result: "4.8x ROI",
       description:
         "Real-time executive dashboard delivering actionable business intelligence.",
       image:
-        "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1600&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1460925895917-afdab827c52f",
     },
     {
       title: "Premium Brand Campaign",
+      alt: "Marketing team planning a brand campaign",
       category: "Digital Marketing",
       result: "+180% Engagement",
       description:
         "Strategic campaigns focused on visibility, engagement, and growth.",
       image:
-        "https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1600&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1552664730-d307ca884978",
     },
   ];
+
+  // Request only the width we need from Unsplash (instead of 1600 px for every image)
+  const unsplash = (base: string, w: number) =>
+    `${base}?q=75&w=${w}&auto=format&fit=crop`;
+  const srcSet = (base: string) =>
+    [480, 800, 1200].map((w) => `${unsplash(base, w)} ${w}w`).join(", ");
 
   return (
     <motion.section
@@ -67,8 +76,14 @@ export const Portfolio = () => {
         {/* Featured Project */}
         <div className="group relative overflow-hidden rounded-[32px] border border-[#D4AF37]/10 bg-[#111111] lg:col-span-7">
           <img
-            src={portfolio[0].image}
-            alt={portfolio[0].title}
+            src={unsplash(portfolio[0].image, 800)}
+            srcSet={srcSet(portfolio[0].image)}
+            sizes="(max-width: 1024px) 100vw, 729px"
+            alt={portfolio[0].alt}
+            width={729}
+            height={420}
+            loading="lazy"
+            decoding="async"
             className="h-[420px] w-full object-cover transition duration-700 group-hover:scale-105"
           />
 
@@ -101,8 +116,14 @@ export const Portfolio = () => {
               className="overflow-hidden rounded-[28px] border border-[#D4AF37]/10 bg-[#111111] transition hover:border-[#D4AF37]/30"
             >
               <img
-                src={item.image}
-                alt={item.title}
+                src={unsplash(item.image, 800)}
+                srcSet={srcSet(item.image)}
+                sizes="(max-width: 1024px) 100vw, 514px"
+                alt={item.alt}
+                width={514}
+                height={180}
+                loading="lazy"
+                decoding="async"
                 className="h-[180px] w-full object-cover"
               />
 

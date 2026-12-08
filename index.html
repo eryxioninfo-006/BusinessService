@@ -1,24 +1,55 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <!-- Google tag (gtag.js) -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-XL5FNQNYWG"
-    ></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-
-      gtag("config", "G-XL5FNQNYWG");
-    </script>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/jpeg" href="/EryxionLogo.jpeg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Eryxion</title>
+    <meta name="theme-color" content="#050505" />
+
+    <title>Eryxion | Digital Marketing &amp; Web Development Agency, India</title>
+    <meta
+      name="description"
+      content="Eryxion is an India-based digital marketing agency offering branding, website development, business consulting and automation to help brands grow."
+    />
+    <link rel="canonical" href="https://eryxion.in/" />
+
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+    <link rel="apple-touch-icon" href="/favicon-192.png" />
+
+    <!-- Social sharing (WhatsApp, LinkedIn, Facebook, X) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Eryxion" />
+    <meta property="og:title" content="Eryxion | Digital Marketing &amp; Business Solutions" />
+    <meta
+      property="og:description"
+      content="Branding, websites, consulting and automation for ambitious brands."
+    />
+    <meta property="og:url" content="https://eryxion.in/" />
+    <meta property="og:image" content="https://eryxion.in/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Start downloading the splash-screen logo (the LCP element) immediately -->
+    <link rel="preload" as="image" href="/logo.webp" type="image/webp" fetchpriority="high" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Eryxion",
+        "url": "https://eryxion.in",
+        "logo": "https://eryxion.in/logo.webp",
+        "description": "Digital marketing, branding, website development, business consulting and automation company in India.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressRegion": "Tamil Nadu",
+          "addressCountry": "IN"
+        }
+      }
+    </script>
+
+    <!-- Google Analytics, loaded after the page is ready (see public/analytics.js) -->
+    <script src="/analytics.js" defer></script>
   </head>
   <body>
     <div id="root"></div>

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { scheduleConsultation } from "./utils";
-import logo from "../assets/EryxionLogo.jpeg";
+const logo = "/logo.webp";
 import { motion } from "framer-motion";
 
 export const Navbar = () => {
@@ -31,11 +31,15 @@ export const Navbar = () => {
             layoutId="eryxion-logo"
             src={logo}
             className="h-12 w-12"
-            alt="Eryxion"
+            alt=""
+            width={48}
+            height={48}
+            decoding="async"
           />
-          <h1 className="text-sm font-semibold uppercase tracking-[0.35em] text-[#D4AF37]">
+          {/* The page's single <h1> is the hero heading, so the brand name is a <span> */}
+          <span className="text-sm font-semibold uppercase tracking-[0.35em] text-[#D4AF37]">
             Eryxion
-          </h1>
+          </span>
         </div>
 
         <nav className="hidden items-center gap-8 text-[13px] lg:flex">
@@ -79,6 +83,8 @@ export const Navbar = () => {
         <button
           className="text-[#D4AF37] lg:hidden"
           onClick={() => setIsOpen(!isOpen)}
+          aria-label={isOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isOpen}
         >
           {isOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
@@ -91,6 +97,7 @@ export const Navbar = () => {
             {navbarOptions.map((options) => {
               return (
                 <a
+                  key={options}
                   href={`#${options.toLowerCase()}`}
                   className="py-3 text-white/70 hover:text-[#D4AF37]"
                   onClick={() => setIsOpen(false)}

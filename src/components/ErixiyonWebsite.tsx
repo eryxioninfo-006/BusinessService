@@ -1,49 +1,68 @@
-import { Contact } from "./Contact";
+import { lazy, Suspense } from "react";
 import FloatingLogo from "./FloatingLogo";
-import { Footer } from "./Footer";
-import { HowWeWork } from "./HowWeWork";
 import { LandingPage } from "./LandingPage";
 import { Navbar } from "./Navbar";
-import { OurStory } from "./OurStory";
-import { Portfolio } from "./Portfolio";
 import { Services } from "./Services";
+
+// Below-the-fold sections load in separate chunks after the hero is on screen
+const OurStory = lazy(() =>
+  import("./OurStory").then((m) => ({ default: m.OurStory })),
+);
+const Portfolio = lazy(() =>
+  import("./Portfolio").then((m) => ({ default: m.Portfolio })),
+);
+const HowWeWork = lazy(() =>
+  import("./HowWeWork").then((m) => ({ default: m.HowWeWork })),
+);
+const Contact = lazy(() =>
+  import("./Contact").then((m) => ({ default: m.Contact })),
+);
+const Footer = lazy(() =>
+  import("./Footer").then((m) => ({ default: m.Footer })),
+);
 
 export default function EryxionWebsite() {
   return (
     <div className="min-h-screen bg-[#050505] text-white w-full">
-      {/* Premium Background */}
-      {/* <div className="fixed inset-0 -z-10 overflow-hidden">
-        <div className="absolute left-[-10%] top-[-10%] h-[500px] w-[500px] rounded-full bg-[#D4AF37]/10 blur-[180px]" />
-        <div className="absolute bottom-[-10%] right-[-10%] h-[450px] w-[450px] rounded-full bg-[#D4AF37]/8 blur-[180px]" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(212,175,55,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(212,175,55,0.03)_1px,transparent_1px)] bg-[size:80px_80px]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,#050505_85%)]" />
-      </div> */}
+      {/* Skip link: visible only when a keyboard user presses Tab */}
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded focus:bg-[#D4AF37] focus:px-4 focus:py-2 focus:text-black"
+      >
+        Skip to main content
+      </a>
 
       {/* Navigation */}
       <Navbar />
 
       <FloatingLogo />
 
-      {/* Hero */}
-      <LandingPage />
+      <main id="main" tabIndex={-1} className="outline-none">
+        {/* Hero */}
+        <LandingPage />
 
-      {/* Services */}
-      <Services />
+        {/* Services */}
+        <Services />
 
-      {/* About */}
-      <OurStory />
+        <Suspense fallback={null}>
+          {/* About */}
+          <OurStory />
 
-      {/* Portfolio */}
-      <Portfolio />
+          {/* Portfolio */}
+          <Portfolio />
 
-      {/* Process */}
-      <HowWeWork />
+          {/* Process */}
+          <HowWeWork />
 
-      {/* Contact */}
-      <Contact />
+          {/* Contact */}
+          <Contact />
+        </Suspense>
+      </main>
 
-      {/* Footer */}
-      <Footer />
+      <Suspense fallback={null}>
+        {/* Footer */}
+        <Footer />
+      </Suspense>
     </div>
   );
 }
