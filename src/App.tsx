@@ -9,6 +9,14 @@ function App() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    // Start downloading the below-the-fold sections while the splash plays,
+    // so they are ready the moment the site appears.
+    void import("./components/OurStory");
+    void import("./components/Portfolio");
+    void import("./components/HowWeWork");
+    void import("./components/Contact");
+    void import("./components/Footer");
+
     const timer = setTimeout(() => {
       setLoading(false);
     }, 2000);
