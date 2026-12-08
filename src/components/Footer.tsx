@@ -17,7 +17,8 @@ export const Footer = () => {
   const mobileNumber = import.meta.env.VITE_CONFIG_MOBILE_NUMBER;
   const email = import.meta.env.VITE_CONFIG_EMAIL;
   const instagram = `https://www.instagram.com/${import.meta.env.VITE_CONFIG_INSTAGRAM_ID}/`;
-  const linkedInUrl = import.meta.env.VITE_CONFIG_LINKEDIN_URL
+  const linkedInUrl = "https://www.linkedin.com/company/eryxion-business-solutions/";
+  const phoneHref = `tel:+91${String(mobileNumber ?? "").replace(/\D/g, "")}`;
 
   const socialLinks = [
     {
@@ -132,11 +133,15 @@ export const Footer = () => {
             <div className="mt-5 space-y-3 text-sm text-white/60">
               <div className="flex items-center gap-2">
                 <img src={emailIcon} alt="" width={20} height={20} loading="lazy" decoding="async" className="w-5 h-5" />
-                <p>{email}</p>
+                <a href={`mailto:${email}`} className="break-all transition-colors hover:text-[#D4AF37] focus-visible:text-[#D4AF37] focus-visible:outline-none">
+                  {email}
+                </a>
               </div>
               <div className="flex items-center gap-2">
                 <img src={phoneIcon} alt="" width={20} height={20} loading="lazy" decoding="async" className="w-5 h-5" />
-                <p>+91 {mobileNumber}</p>
+                <a href={phoneHref} className="transition-colors hover:text-[#D4AF37] focus-visible:text-[#D4AF37] focus-visible:outline-none">
+                  +91 {mobileNumber}
+                </a>
               </div>
               <div className="flex items-center gap-2">
                 <img src={locationIcon} alt="" width={20} height={20} loading="lazy" decoding="async" className="w-5 h-5" />
