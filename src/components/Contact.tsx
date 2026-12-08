@@ -7,6 +7,7 @@ export const Contact = () => {
   const email = import.meta.env.VITE_CONFIG_EMAIL;
   const mobileNumber = import.meta.env.VITE_CONFIG_MOBILE_NUMBER;
   const formUrl = import.meta.env.VITE_CONFIG_FORM_URL;
+  const phoneHref = `tel:+91${String(mobileNumber ?? "").replace(/\D/g, "")}`;
 
   const scheduleMeeting = () => {
     window.open(formUrl, '_blank')
@@ -51,9 +52,12 @@ export const Contact = () => {
                 Email
               </p>
 
-              <p className="mt-4 text-white/80">
+              <a
+                href={`mailto:${email}`}
+                className="mt-4 block break-all text-white/80 transition-colors hover:text-[#D4AF37] focus-visible:text-[#D4AF37] focus-visible:outline-none"
+              >
                 {email}
-              </p>
+              </a>
             </div>
 
             <div className="rounded-[24px] border border-[#D4AF37]/10 bg-black/30 p-6">
@@ -61,9 +65,12 @@ export const Contact = () => {
                 Phone
               </p>
 
-              <p className="mt-4 text-white/80">
+              <a
+                href={phoneHref}
+                className="mt-4 block text-white/80 transition-colors hover:text-[#D4AF37] focus-visible:text-[#D4AF37] focus-visible:outline-none"
+              >
                 +91 {mobileNumber}
-              </p>
+              </a>
             </div>
 
             <div className="rounded-[24px] border border-[#D4AF37]/10 bg-black/30 p-6">
