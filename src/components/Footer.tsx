@@ -17,7 +17,7 @@ export const Footer = () => {
   const mobileNumber = import.meta.env.VITE_CONFIG_MOBILE_NUMBER;
   const email = import.meta.env.VITE_CONFIG_EMAIL;
   const instagram = `https://www.instagram.com/${import.meta.env.VITE_CONFIG_INSTAGRAM_ID}/`;
-  const linkedInUrl = "https://www.linkedin.com/company/eryxion-business-solutions";
+  const linkedInUrl = "https://www.linkedin.com/company/eryxion-business-solutions/";
   const phoneHref = `tel:+91${String(mobileNumber ?? "").replace(/\D/g, "")}`;
 
   const socialLinks = [
