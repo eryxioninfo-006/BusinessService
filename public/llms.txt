@@ -1,15 +1,12 @@
 # Eryxion
 
-> Eryxion is a digital marketing and business solutions company based in India.
+> Eryxion is a digital marketing and business solutions company based in India, offering digital marketing, branding, website development, business consulting and automation.
 
-## Services
+## Pages
 
-- Digital Marketing
-- Branding
-- Website Development
-- Business Consulting
-- Automation
-
-## Contact
-
-- Website: https://eryxion.in/
+- [Home](https://eryxion.in/): Overview of Eryxion and its services
+- [Services](https://eryxion.in/#services): Digital marketing, analytics, website development, creative design, workflow automation and business consulting
+- [About](https://eryxion.in/#about): Our story and values
+- [Portfolio](https://eryxion.in/#portfolio): Selected work and results
+- [Process](https://eryxion.in/#process): How we work
+- [Contact](https://eryxion.in/#contact): Get in touch or book a consultation
